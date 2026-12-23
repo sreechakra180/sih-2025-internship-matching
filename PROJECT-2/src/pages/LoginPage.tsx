@@ -1,16 +1,15 @@
 import React from 'react';
+    import { useNavigate } from 'react-router-dom';
     import Login from '../components/Login';
+    import { useAuth } from '../context/AuthContext';
 
     const LoginPage: React.FC = () => {
+      const { setUser } = useAuth();
+      const navigate = useNavigate();
+
       const handleLogin = (type: string, id: string) => {
-        // Redirect to appropriate dashboard based on user type
-        if (type === 'student') {
-          window.location.href = '/student';
-        } else if (type === 'company') {
-          window.location.href = '/company';
-        } else if (type === 'admin') {
-          window.location.href = '/admin';
-        }
+        setUser({ id, role: type, name: `Demo ${type}`, email: `${type}@example.com` });
+        navigate(`/${type}`);
       };
 
       return <Login onLogin={handleLogin} />;

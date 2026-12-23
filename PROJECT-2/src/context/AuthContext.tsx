@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
     interface User {
       id: string;
@@ -12,16 +12,20 @@ import { createContext, useContext, useState, useEffect } from 'react';
       setUser: () => {},
     });
 
-    export const AuthProvider: React.FC = ({ children }) => {
-      const [user, setUser] = useState<User | null>(null);
+    export const AuthProvider = ({ children }: { children: ReactNode }) => {
+      // Demo sign-in: the chosen role is kept in the browser, there is no server
+      const [user, setUser] = useState<User | null>(() => {
+        try {
+          return JSON.parse(localStorage.getItem('user') || 'null');
+        } catch {
+          return null;
+        }
+      });
 
       useEffect(() => {
-        // Simulate user authentication
-        const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-          setUser(JSON.parse(storedUser));
-        }
-      }, []);
+        if (user) localStorage.setItem('user', JSON.stringify(user));
+        else localStorage.removeItem('user');
+      }, [user]);
 
       const value = { user, setUser };
       return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

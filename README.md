@@ -1,39 +1,74 @@
-# SIH Portal - Smart Matchmaking Internship Platform
+# Smart Internship Allocation
 
-A role-based, full-stack Vite React and TypeScript internship matching platform developed for the Smart India Hackathon.
+A prototype that matches students to internships and lets officials watch the matching for bias.
 
-# Overview
-University internship drives often suffer from manual resume screening, inefficient communication between companies and applicants, and fragmented tracking. `SIH Portal` introduces a role-based, matching platform. Built with React and TypeScript, it implements workspaces for Students (tracking applications and matching scores), Companies (publishing templates and review queues), and Admins (auditing drives), providing a structured frontend portal for academic internship coordination.
+<!-- demo:start -->
+[![Watch the demo of Smart Internship Allocation](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/thumb.jpg)](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/)
 
-# Core Engineering Highlights
-* **Role-Based Workspace Isolation**: Configures distinct UI workflows and component subtrees for Students, Companies, and Administrators.
-* **Dynamic Matching Layouts**: Tracks student eligibility percentages against published company requirements.
-* **Polished Verification Queue**: Built-in admin panels to approve pending drives and review participant credentials.
-* **Strict Type Safety**: Outlines interfaces for applications, user profiles, and internship templates in TypeScript.
+**[Watch the video](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/)** (3:04, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# What Makes This Project Different
-The platform is designed to handle high-frequency dashboard interactions. Rather than relying on simple state variables, it implements structured UI component subtrees (e.g. StudentDashboard, CompanyDashboard, AdminDashboard) linked to state filters, ensuring fast navigation and data updates.
+**Status:** Completed prototype - live tested with sample data
+<!-- demo:end -->
 
-# System Architecture
+## The problem
+
+Large internship schemes match thousands of students by simple filters. Good candidates are missed, and nobody can see whether the process is fair.
+
+## What it does
+
+- Three roles: student, company and administrator
+- Match list with a score for each internship
+- Skill analysis and application tracker
+- Fairness and bias screens for administrators
+- Database schema prepared for Supabase
+
+## How it works
+
 ```mermaid
-graph TD
-    UserClient[React Frontend] --> |Auth Routing| Router[React Router]
-    Router --> |Student Role| Student[StudentDashboard]
-    Router --> |Company Role| Company[CompanyDashboard]
-    Router --> |Admin Role| Admin[AdminDashboard]
+flowchart LR
+    n00["Role sign-in<br/>Kept in the browser"]
+    n10["Student<br/>Profile and matches"]
+    n11["Company<br/>Projects, candidates"]
+    n12["Administrator<br/>Fairness, tuning"]
+    n20["Mock data<br/>Generated in the app"]
+    n30["Supabase schema<br/>Written, not connected"]
+    n00 --> n10
+    n00 --> n11
+    n00 --> n12
+    n10 --> n20
+    n11 --> n20
+    n12 --> n20
+    n20 --> n30
 ```
-* **Interface Layer**: Component-driven views built with Tailwind CSS.
-* **State Manager**: Manages drive listings, user states, and matching qualifications.
 
-# Tech Stack & Engineering Rationale
-* **React + Vite** -> Fast compilation, modular components, and responsive state rendering.
-* **TypeScript** -> Guarantees type stability across drive structures and user states.
-* **TailwindCSS** -> Sleek UI Styling with component isolation.
-* **Lucide Icons** -> Modern, lightweight vector iconography.
+| Part | Where | What it does |
+|---|---|---|
+| Routes | `PROJECT-2/src/App.tsx` | Role pages and guards |
+| Sign-in | `PROJECT-2/src/context/AuthContext.tsx` | Browser-based demo session |
+| Student screens | `PROJECT-2/src/components/student/` | Profile, matches, skills, applications |
+| Company screens | `PROJECT-2/src/components/company/` | Projects, matching, diversity |
+| Admin screens | `PROJECT-2/src/components/admin/` | Fairness, bias, tuning |
+| Schema | `PROJECT-2/supabase/migrations/` | SQL tables |
 
-# Future Expansion
-* **Supabase Database Sync**: Connect the frontend to a PostgreSQL database with real-time listeners.
-* **AI Matchmaker**: Integrate semantic similarity models to match student resumes with job descriptions.
+## Design decisions
 
-# Developer Notes
-This portal was built to prototype structured workspace interfaces. Iterative design focused on layouts and user roles, showing how modular UI codebases can simplify role-based platforms.
+- Fairness screens sit beside the matching screens, not in a separate tool
+- The front end can be judged before the backend exists
+
+## Run it
+
+```
+cd PROJECT-2
+npm install
+npm run dev
+```
+
+## Built with
+
+React, TypeScript, Vite, Tailwind CSS, Recharts
+
+## Known limits
+
+- All scores, companies and statistics are sample data
+- No matching model or database is connected
+- Sign-in is a demo with no password
