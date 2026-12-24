@@ -5,7 +5,7 @@ A prototype that matches students to internships and lets officials watch the ma
 <!-- demo:start -->
 [![Watch the demo of Smart Internship Allocation](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/thumb.jpg)](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/)** (3:04, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/)** (3:08, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/sih-2025-internship-matching/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed prototype - live tested with sample data
 <!-- demo:end -->
